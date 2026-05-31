@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sona, Please Forgive Me ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#fff0f5,#ffe4e1);overflow-x:hidden;color:#333}
+section{min-height:100vh;padding:60px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-size:3rem;margin-bottom:20px}
+.hero h1,.ending h1{animation:fade 2s ease}
+.typewriter{font-size:1.3rem;max-width:800px;border-right:3px solid;white-space:nowrap;overflow:hidden;animation:typing 6s steps(80,end),blink .8s infinite}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:-30px;animation:float 10s linear infinite;font-size:22px}
+.card-wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:1000px}
+.card{background:rgba(255,255,255,.4);backdrop-filter:blur(10px);padding:20px;border-radius:20px;width:250px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+button{padding:14px 28px;border:none;border-radius:30px;cursor:pointer;font-size:1rem}
+.loveBtn,.forgive{background:#ff5c8a;color:white}
+#meter{width:300px;height:30px;border-radius:30px;background:#ddd;overflow:hidden;margin:20px auto}
+#fill{height:100%;width:0;background:#ff5c8a}
+.ending{background:linear-gradient(180deg,#1a1a40,#000);color:white}
+.letter{max-width:800px;background:white;padding:30px;border-radius:20px;line-height:1.8}
+@keyframes float{to{transform:translateY(-120vh);opacity:0}}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+@keyframes fade{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<section class="hero">
+<h1>Sona, Please Forgive Me ❤️</h1>
+<p class="typewriter">Nargis, I made mistakes, and I am truly sorry from the bottom of my heart.</p>
+</section>
+
+<section>
+<h2>I Am Sorry 💔</h2>
+<p>Please don't stay angry with me anymore. I miss your smile, your voice, your presence, and every little moment we shared.</p>
+<br><p>I promise to value you, respect you, and always try to make you happy.</p>
+</section>
+
+<section>
+<h2>My Promises ❤️</h2>
+<div class="card-wrap">
+<div class="card">❤️ I promise to listen to you.</div>
+<div class="card">🌹 I promise to care for your feelings.</div>
+<div class="card">✨ I promise to support you.</div>
+<div class="card">🤝 I promise to work through problems together.</div>
+<div class="card">💖 I promise to cherish our memories.</div>
+<div class="card">🌍 I want to share life's adventures with you.</div>
+</div>
+</section>
+
+<section>
+<h2>Give Me One More Chance ❤️</h2>
+<div id="meter"><div id="fill"></div></div>
+<p id="msg">Click the button below.</p><br>
+<button class="loveBtn" onclick="increase()">Give Me One More Chance ❤️</button>
+</section>
+
+<section>
+<div class="letter">
+<h2>My Dear Sona (Nargis),</h2>
+<p>You are very special to me. I know apologies alone cannot fix everything, but I hope you can see that I genuinely care about you. I miss the happiness we shared, and I hope we can move forward with understanding, kindness, and love.</p>
+<p>No matter what happens, I will always appreciate the moments we've spent together.</p>
+<p>With Love ❤️</p>
+</div>
+</section>
+
+<section class="ending">
+<h1>Nargis ❤️</h1>
+<h2>You Will Always Have A Special Place In My Heart</h2>
+<br>
+<p>Sona, thank you for reading this. I hope we can talk, understand each other, and create many more beautiful memories together.</p>
+<br>
+<button class="forgive" onclick="forgive()">Forgive Me? ❤️</button>
+<h1 id="final"></h1>
+</section>
+
+<script>
+const hearts=document.getElementById('hearts');
+for(let i=0;i<40;i++){
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤️';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDelay=Math.random()*10+'s';
+ hearts.appendChild(h);
+}
+
+let value=0;
+const msgs=[
+"Thank you for clicking ❤️",
+"I truly miss you ❤️",
+"You mean a lot to me ❤️",
+"I hope we can talk ❤️",
+"Please forgive me ❤️"
+];
+
+function increase(){
+ value=Math.min(value+20,100);
+ document.getElementById('fill').style.width=value+'%';
+ document.getElementById('msg').innerText=msgs[Math.min(value/20-1,msgs.length-1)];
+}
+
+function forgive(){
+ document.getElementById('final').innerText="I Love You, Sona ❤️";
+ for(let i=0;i<80;i++){
+   let e=document.createElement('div');
+   e.className='heart';
+   e.innerHTML='❤️';
+   e.style.left=Math.random()*100+'%';
+   e.style.animationDuration='5s';
+   document.body.appendChild(e);
+ }
+}
+</script>
+</body>
+</html>
